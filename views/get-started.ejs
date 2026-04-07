@@ -1,0 +1,96 @@
+<%- include('partials/header') %>
+<%- include('partials/nav') %>
+
+<!-- Page Hero -->
+<section class="page-hero">
+  <div class="page-hero-overlay"></div>
+  <div class="container">
+    <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> Get Started</nav>
+    <h1>Get Started</h1>
+    <p>Get a free rental analysis and complimentary management consultation.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="get-started-grid">
+      <!-- Form -->
+      <div class="get-started-form-wrap">
+        <h2>Free Rental Analysis</h2>
+        <p>Fill out the form below and one of our property management experts will provide a detailed rental analysis and discuss how we can help you maximize your investment.</p>
+        <form class="contact-form" id="getStartedForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="gs-name">Full Name *</label>
+              <input type="text" id="gs-name" name="name" required placeholder="Your full name">
+            </div>
+            <div class="form-group">
+              <label for="gs-email">Email Address *</label>
+              <input type="email" id="gs-email" name="email" required placeholder="your@email.com">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="gs-phone">Phone Number</label>
+              <input type="tel" id="gs-phone" name="phone" placeholder="(555) 123-4567">
+            </div>
+            <div class="form-group">
+              <label for="gs-address">Property Address *</label>
+              <input type="text" id="gs-address" name="propertyAddress" required placeholder="123 Main St, City, State">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="gs-message">Tell Us About Your Property</label>
+            <textarea id="gs-message" name="message" rows="4" placeholder="Number of units, current rent, any concerns..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg">Get My Free Analysis</button>
+          <div class="form-status" id="gsFormStatus"></div>
+        </form>
+      </div>
+
+      <!-- Benefits -->
+      <div class="get-started-benefits">
+        <h2>What You Will Get</h2>
+        <div class="benefit-list">
+          <div class="benefit-item">
+            <div class="benefit-icon"><i class="fas fa-chart-bar"></i></div>
+            <div>
+              <h3>Rental Market Analysis</h3>
+              <p>Detailed analysis of your property's rental potential based on current market conditions.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon"><i class="fas fa-comments-dollar"></i></div>
+            <div>
+              <h3>Revenue Projection</h3>
+              <p>Expected monthly income and annual return on investment projections.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon"><i class="fas fa-file-contract"></i></div>
+            <div>
+              <h3>Management Proposal</h3>
+              <p>Transparent pricing and a customized management plan tailored to your needs.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon"><i class="fas fa-user-tie"></i></div>
+            <div>
+              <h3>Expert Consultation</h3>
+              <p>One-on-one conversation with a property management expert to answer all your questions.</p>
+            </div>
+          </div>
+        </div>
+        <div class="guarantee-box">
+          <i class="fas fa-shield-halved"></i>
+          <div>
+            <h3>Our Guarantee</h3>
+            <p>No cancellation fees. Year-long tenant guarantee. We earn your business every month.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

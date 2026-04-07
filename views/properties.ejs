@@ -1,0 +1,91 @@
+<%- include('partials/header') %>
+<%- include('partials/nav') %>
+
+<!-- Page Hero -->
+<section class="page-hero">
+  <div class="page-hero-overlay"></div>
+  <div class="container">
+    <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> Search Rentals</nav>
+    <h1>Search Rentals</h1>
+    <p>Find your perfect rental property from our available listings.</p>
+  </div>
+</section>
+
+<!-- Search / Filter -->
+<section class="section property-search-section">
+  <div class="container">
+    <form class="property-search-form" method="GET" action="/properties">
+      <div class="search-fields">
+        <div class="search-field">
+          <label for="city">City</label>
+          <input type="text" id="city" name="city" placeholder="Enter city..." value="<%= query.city || '' %>">
+        </div>
+        <div class="search-field">
+          <label for="bedrooms">Min Bedrooms</label>
+          <select id="bedrooms" name="bedrooms">
+            <option value="">Any</option>
+            <option value="1" <%= query.bedrooms === '1' ? 'selected' : '' %>>1+</option>
+            <option value="2" <%= query.bedrooms === '2' ? 'selected' : '' %>>2+</option>
+            <option value="3" <%= query.bedrooms === '3' ? 'selected' : '' %>>3+</option>
+            <option value="4" <%= query.bedrooms === '4' ? 'selected' : '' %>>4+</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label for="maxRent">Max Rent</label>
+          <select id="maxRent" name="maxRent">
+            <option value="">Any</option>
+            <option value="1500" <%= query.maxRent === '1500' ? 'selected' : '' %>>$1,500</option>
+            <option value="2000" <%= query.maxRent === '2000' ? 'selected' : '' %>>$2,000</option>
+            <option value="2500" <%= query.maxRent === '2500' ? 'selected' : '' %>>$2,500</option>
+            <option value="3000" <%= query.maxRent === '3000' ? 'selected' : '' %>>$3,000</option>
+            <option value="5000" <%= query.maxRent === '5000' ? 'selected' : '' %>>$5,000</option>
+          </select>
+        </div>
+        <div class="search-field search-btn-field">
+          <button type="submit" class="btn btn-primary">Search</button>
+        </div>
+      </div>
+    </form>
+
+    <% if (properties.length > 0) { %>
+      <p class="results-count"><strong><%= properties.length %></strong> rental<%= properties.length !== 1 ? 's' : '' %> found</p>
+      <div class="property-grid">
+        <% properties.forEach(p => { %>
+          <div class="property-card">
+            <div class="property-image">
+              <img src="<%= p.image %>" alt="<%= p.title %>">
+              <span class="property-badge">Available</span>
+            </div>
+            <div class="property-info">
+              <h3><%= p.title %></h3>
+              <p class="property-address"><i class="fas fa-map-marker-alt"></i> <%= p.address %>, <%= p.city %>, <%= p.state %> <%= p.zip %></p>
+              <% if (p.description) { %><p class="property-desc"><%= p.description %></p><% } %>
+              <div class="property-details">
+                <span><i class="fas fa-bed"></i> <%= p.bedrooms %> Bed</span>
+                <span><i class="fas fa-bath"></i> <%= p.bathrooms %> Bath</span>
+                <% if (p.sqft) { %><span><i class="fas fa-ruler-combined"></i> <%= p.sqft.toLocaleString() %> sqft</span><% } %>
+              </div>
+              <% if (p.amenities && p.amenities.length > 0) { %>
+                <div class="property-amenities">
+                  <% p.amenities.slice(0, 4).forEach(a => { %><span class="amenity-tag"><%= a %></span><% }) %>
+                </div>
+              <% } %>
+              <div class="property-footer">
+                <div class="property-price">$<%= p.rent.toLocaleString() %><span>/mo</span></div>
+                <a href="/contact" class="btn btn-sm btn-primary">Inquire</a>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <i class="fas fa-search"></i>
+        <h3>No Rentals Found</h3>
+        <p>We don't have any properties matching your criteria right now. Try adjusting your filters or <a href="/contact">contact us</a> for help finding your next home.</p>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

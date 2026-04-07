@@ -1,0 +1,168 @@
+<%- include('partials/header') %>
+<%- include('partials/nav') %>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-tagline">The #1 Rated Property Management Company</p>
+    <h1>Property Management<br>You Can Trust</h1>
+    <p class="hero-sub">With year-long guarantees and no fees, we are dedicated to earning your property management business month after month.</p>
+    <div class="hero-btns">
+      <a href="/get-started" class="btn btn-primary btn-lg">Get a Free Rental Analysis</a>
+      <a href="/owner-services" class="btn btn-outline btn-lg">Our Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- Trust Bar -->
+<section class="trust-bar">
+  <div class="container trust-bar-inner">
+    <div class="trust-item">
+      <i class="fas fa-star"></i>
+      <span><strong>5-Star</strong> Rated</span>
+    </div>
+    <div class="trust-item">
+      <i class="fas fa-shield-halved"></i>
+      <span><strong>A+</strong> BBB Rating</span>
+    </div>
+    <div class="trust-item">
+      <i class="fas fa-handshake"></i>
+      <span><strong>No</strong> Fees</span>
+    </div>
+    <div class="trust-item">
+      <i class="fas fa-certificate"></i>
+      <span><strong>Year-Long</strong> Tenant Guarantee</span>
+    </div>
+  </div>
+</section>
+
+<!-- Services Overview -->
+<section class="section services-overview">
+  <div class="container">
+    <div class="section-header">
+      <h2>Full-Service Property Management</h2>
+      <p>We handle every aspect of managing your investment property so you can enjoy passive income without the hassle.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-bullhorn"></i></div>
+        <h3>Marketing</h3>
+        <p>Professional photos, 3D virtual tours, and listings on all major rental platforms to fill vacancies fast.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-user-check"></i></div>
+        <h3>Tenant Screening</h3>
+        <p>Comprehensive background, credit, income, and rental history checks to place qualified tenants.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-money-bill-wave"></i></div>
+        <h3>Rent Collection</h3>
+        <p>Automated online rent collection with direct ACH deposits to your account by the 15th of every month.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-tools"></i></div>
+        <h3>Maintenance</h3>
+        <p>24/7 maintenance coordination with trusted vendors. Repair estimates provided before any work begins.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+        <h3>Financial Reporting</h3>
+        <p>Monthly owner statements, year-end tax documents, and 24/7 access to your online owner portal.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-clipboard-check"></i></div>
+        <h3>Inspections</h3>
+        <p>Regular property inspections with detailed photo documentation uploaded directly to your portal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="section why-us">
+  <div class="container">
+    <div class="why-us-grid">
+      <div class="why-us-content">
+        <h2>Why Property Owners Choose Us</h2>
+        <p>We take a hands-on approach to property management, treating your investment as if it were our own. Our proven process ensures maximum returns with minimal stress.</p>
+        <ul class="check-list">
+          <li><i class="fas fa-check-circle"></i> Dedicated property manager for every owner</li>
+          <li><i class="fas fa-check-circle"></i> Average vacancy time under 21 days</li>
+          <li><i class="fas fa-check-circle"></i> Transparent pricing with no hidden fees</li>
+          <li><i class="fas fa-check-circle"></i> 24/7 online owner portal access</li>
+          <li><i class="fas fa-check-circle"></i> Year-long tenant placement guarantee</li>
+          <li><i class="fas fa-check-circle"></i> Weekly property marketing updates</li>
+        </ul>
+        <a href="/get-started" class="btn btn-primary">Get Started Today</a>
+      </div>
+      <div class="why-us-image">
+        <div class="image-placeholder">
+          <i class="fas fa-home"></i>
+          <span>Your Investment, Our Priority</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section testimonials">
+  <div class="container">
+    <div class="section-header">
+      <h2>What Our Clients Say</h2>
+      <p>Don't just take our word for it. Hear from property owners and tenants who trust us.</p>
+    </div>
+    <% if (testimonials.length > 0) { %>
+      <div class="testimonial-slider" id="testimonialSlider">
+        <div class="testimonial-track">
+          <% testimonials.forEach(t => { %>
+            <div class="testimonial-card">
+              <div class="testimonial-stars">
+                <% for (let i = 0; i < t.rating; i++) { %><i class="fas fa-star"></i><% } %>
+              </div>
+              <p class="testimonial-text">"<%= t.text %>"</p>
+              <div class="testimonial-author">
+                <strong><%= t.name %></strong>
+                <span><%= t.role %></span>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+        <div class="testimonial-dots" id="testimonialDots"></div>
+      </div>
+    <% } else { %>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="testimonial-text">"Premier Property Management has been incredible. They found a qualified tenant within two weeks and handle everything seamlessly. I couldn't be happier with the service."</p>
+          <div class="testimonial-author"><strong>Sarah M.</strong><span>Property Owner</span></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="testimonial-text">"The online portal is a game changer. I can see statements, approve maintenance, and communicate with my manager all in one place. Truly professional operation."</p>
+          <div class="testimonial-author"><strong>James R.</strong><span>Multi-Property Owner</span></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="testimonial-text">"As a tenant, the maintenance response time is outstanding. Any issue I report is handled quickly and professionally. Best rental experience I've had."</p>
+          <div class="testimonial-author"><strong>Ronak H.</strong><span>Resident</span></div>
+        </div>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section cta-section">
+  <div class="container text-center">
+    <h2>Ready to Maximize Your Rental Investment?</h2>
+    <p>Get a free rental analysis and complimentary management consultation today.</p>
+    <div class="cta-btns">
+      <a href="/get-started" class="btn btn-primary btn-lg">Get Your Free Analysis</a>
+      <a href="tel:+15551234567" class="btn btn-outline-light btn-lg"><i class="fas fa-phone"></i> (555) 123-4567</a>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

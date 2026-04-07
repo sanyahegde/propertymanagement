@@ -1,0 +1,22 @@
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <span class="logo-icon"><i class="fas fa-building"></i></span>
+        <span class="logo-text">Premier <span class="logo-accent">Property</span> Management</span>
+      </a>
+      <nav class="main-nav" id="mainNav">
+        <ul class="nav-list">
+          <li><a href="/" class="<%= page === 'home' ? 'active' : '' %>">Home</a></li>
+          <li><a href="/owner-services" class="<%= page === 'owner-services' ? 'active' : '' %>">Owner Services</a></li>
+          <li><a href="/tenant-services" class="<%= page === 'tenant-services' ? 'active' : '' %>">Tenant Services</a></li>
+
+          <li><a href="/about" class="<%= page === 'about' ? 'active' : '' %>">About</a></li>
+          <li><a href="/contact" class="<%= page === 'contact' ? 'active' : '' %>">Contact</a></li>
+        </ul>
+      </nav>
+      <a href="/get-started" class="btn btn-primary nav-cta">Get Started</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
